@@ -1,5 +1,6 @@
 # Preface
-Please read the documentation on Parent|Child events here: [Event](https://github.com/Matryoshika/Scripter/wiki/Event)
+Please read the documentation on Parent|Child events here: [Event](https://github.com/Matryoshika/Scripter/wiki/Event)  
+**This is a WIP list. Almost all common or Server-side events are supported, they just need to be documented!**
 ***
 
 ### AnimalTameEvent
