@@ -16,3 +16,25 @@ For a full list of events one can use, please read [events].
 
 There is one further limitation on scripts. Scripter will only call one function from each script-file, and this function has to be named `onEvent` and it has to have a single parameter, for example: `var onEvent = function(event){}`  
 This function can be seen as a miniature `main` method, for this script. You can call other functions from this, and they will be executed during the specified event.
+
+***
+### Example script
+```javascript
+//PlayerInteractEvent.RightClickBlock
+
+var onEvent = function(event){
+	//Events with hands are often fired twice, once for each hand!
+	if(event.getHand().name() === "MAIN_HAND"){
+		var ItemStack = Java.type("net.minecraft.item.ItemStack");
+		var Helper = Java.type("matryoshika.scripter.HelperMethods");
+		var Item = Helper.getItem("minecraft:bone");
+		var EntityItem = Java.type("net.minecraft.entity.item.EntityItem");
+		var Entity = new EntityItem(event.getWorld(), 
+			Helper.getPosition(event.getEntityPlayer(), "x"), 
+			Helper.getPosition(event.getEntityPlayer(), "y"), 
+			Helper.getPosition(event.getEntityPlayer(), "z"), new ItemStack(Item));
+		//func_72838_d = spawnEntity()
+		event.getWorld().func_72838_d(Entity);
+	}
+}
+```
