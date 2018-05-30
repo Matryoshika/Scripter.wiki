@@ -15,7 +15,7 @@ If `ICommandSender` is null, it will automatically be executed as `MinecraftServ
 Call this multiple times with different axii to gain the `Entity`'s current actual position.
 
 `updatePlayerInventory(EntityPlayer)` will send a packet to the player to re-sync their inventory.  
-Useful for when you cancel the placement of a block; The held stack will be one lesser (or empty if it had size of 1) client-side until a re-sync happens, through this or by any other means.
+Useful for interacting with events that reduce ItemStacks, or when editing player's inventories; The client will continue as if an event succeeded (if canceled) or not be aware of any change in the inventory until a re-sync happens, through this or by any other means.
 
 `updateTileInventory(TileEntity)` will send a packet to every player within 64 blocks, forcing clients to re-sync.  
 Useful when interacting with TileEntities with dynamic rendering, like altars, drawers etc.
