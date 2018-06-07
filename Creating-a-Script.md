@@ -29,10 +29,8 @@ var onEvent = function(event){
 		var Helper = Java.type("matryoshika.scripter.HelperMethods");
 		var Item = Helper.getItem("minecraft:bone");
 		var EntityItem = Java.type("net.minecraft.entity.item.EntityItem");
-		var Entity = new EntityItem(event.getWorld(), 
-			Helper.getPosition(event.getEntityPlayer(), "x"), 
-			Helper.getPosition(event.getEntityPlayer(), "y"), 
-			Helper.getPosition(event.getEntityPlayer(), "z"), new ItemStack(Item));
+		var pos = Helper.getPosition(event.getEntityPlayer());
+		var Entity = new EntityItem(event.getWorld(), pos[0], pos[1], pos[2], new ItemStack(Item));
 		//func_72838_d = spawnEntity()
 		event.getWorld().func_72838_d(Entity);
 	}
